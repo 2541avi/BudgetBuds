@@ -1,0 +1,359 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Budget buds{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="mb-2">
+                        <i class="fas fa-tachometer-alt me-3"></i>
+                        Dashboard
+                    </h1>
+                    <p class="text-muted mb-0">{{ current_month }}</p>
+                </div>
+                <div>
+                    <span class="badge status-badge">
+                        <i class="fas fa-calendar me-1"></i>Current Month
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="kpi-card animate-card">
+                <div class="mb-3">
+                    <i class="fas fa-money-bill-wave fa-2x"></i>
+                </div>
+                <h3 class="kpi-label">Income</h3>
+                <div class="kpi-value">₹{{ "{:,.0f}".format(total_income) }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="kpi-card animate-card">
+                <div class="mb-3">
+                    <i class="fas fa-credit-card fa-2x"></i>
+                </div>
+                <h3 class="kpi-label">Expenses</h3>
+                <div class="kpi-value">₹{{ "{:,.0f}".format(total_expenses) }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="kpi-card animate-card">
+                <div class="mb-3">
+                    <i class="fas fa-piggy-bank fa-2x"></i>
+                </div>
+                <h3 class="kpi-label">Savings</h3>
+                <div class="kpi-value">₹{{ "{:,.0f}".format(total_savings) }}</div>
+                {% if total_income > 0 %}
+                <small style="opacity: 0.8;">{{ "{:.1f}".format((total_savings/total_income)*100) }}% of income</small>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Financial Health Status -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card animate-card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-heartbeat me-2"></i>Financial Health Status
+                    </h5>
+
+                    {% if total_savings > 0 %}
+                        <div class="alert">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-check-circle me-2"></i>Excellent! You're Saving Money
+                            </h6>
+                            <p class="mb-0">Great job maintaining positive cash flow this month!</p>
+                        </div>
+                    {% elif total_savings == 0 %}
+                        <div class="alert">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Breaking Even
+                            </h6>
+                            <p class="mb-0">You're spending exactly what you earn. Consider building some savings buffer.</p>
+                        </div>
+                    {% else %}
+                        <div class="alert">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-exclamation-circle me-2"></i>Budget Alert
+                            </h6>
+                            <p class="mb-0">You're spending more than you earn. Review expenses and create a reduction plan.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                </h5>
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('income_expenses') }}" class="btn w-100">
+                            <i class="fas fa-plus me-2"></i>Add Transaction
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('savings_goals') }}" class="btn w-100">
+                            <i class="fas fa-piggy-bank me-2"></i>Manage Goals
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('savings_calculator') }}" class="btn w-100">
+                            <i class="fas fa-calculator me-2"></i>Use Calculator
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-piggy-bank me-2"></i>Savings Goals Progress
+                </h5>
+
+                {% if total_goals > 0 %}
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>Overall Progress</span>
+                            <span>{{ "{:.1f}".format((total_goals_progress/total_goals_target)*100) }}%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar progress-dynamic" role="progressbar"
+                                 data-width="{{ goals_progress_percentage }}"
+                                 aria-valuenow="{{ total_goals_progress }}"
+                                 aria-valuemin="0"
+                                 aria-valuemax="{{ total_goals_target }}">
+                            </div>
+                        </div>
+                        <small class="text-muted">
+                            ₹{{ "{:,.0f}".format(total_goals_progress) }} / ₹{{ "{:,.0f}".format(total_goals_target) }}
+                        </small>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No savings goals set yet.</p>
+                    <a href="{{ url_for('savings_goals') }}" class="btn btn-sm mt-2">
+                        Create Your First Goal
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm expense-breakdown-card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-chart-pie me-2"></i>Budget vs Actual
+                </h5>
+                <p class="text-muted small mb-3">Current Budget Method: {{ budget_method }}</p>
+
+                {% if total_income > 0 %}
+                    <!-- Budget vs Actual Summary -->
+                    <div class="budget-summary mb-3">
+                        <div class="row text-center">
+                            {% for category, budgeted in budgeted_allocations.items() %}
+                                {% set actual = expense_breakdown.get(category, 0) %}
+                                {% set variance = actual - budgeted %}
+                                {% set variance_percentage = (variance / budgeted * 100) if budgeted > 0 else 0 %}
+                                <div class="col-6 mb-3">
+                                    <div class="budget-item">
+                                        <small class="text-muted">{{ category }}</small>
+                                        <div class="d-flex justify-content-between">
+                                            <small>Budget: ₹{{ "{:,.0f}".format(budgeted) }}</small>
+                                            <small>Actual: ₹{{ "{:,.0f}".format(actual) }}</small>
+                                        </div>
+                                        {% if variance > 0 %}
+                                            <small class="text-danger">Over by ₹{{ "{:,.0f}".format(variance) }} ({{ "%.1f"|format(variance_percentage) }}%)</small>
+                                        {% elif variance < 0 %}
+                                            <small class="text-success">Under by ₹{{ "{:,.0f}".format(-variance) }} ({{ "%.1f"|format(-variance_percentage) }}%)</small>
+                                        {% else %}
+                                            <small class="text-muted">On Track</small>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Chart Container with Aspect Ratio -->
+                    <div class="chart-container mb-3">
+                        <canvas id="expenseChart"
+                                 data-necessities="{{ expense_breakdown['Necessities'] }}"
+                                 data-food="{{ expense_breakdown['Food'] }}"
+                                 data-entertainment="{{ expense_breakdown['Entertainment & Leisure'] }}"
+                                 data-others="{{ expense_breakdown['Others'] }}"></canvas>
+                    </div>
+
+                    <!-- Expense Summary Table -->
+                    <div class="expense-summary">
+                        <div class="row text-center">
+                            {% for category, amount in expense_breakdown.items() %}
+                                {% if amount > 0 %}
+                                {% set percentage = (amount / total_expenses) * 100 %}
+                                <div class="col-6 mb-2">
+                                    <div class="expense-item">
+                                        <div class="expense-color-dot expense-dot-{{ loop.index }}"></div>
+                                        <div class="expense-details">
+                                            <small class="text-muted">{{ category }}</small>
+                                            <div class="fw-bold">₹{{ "{:,.0f}".format(amount) }}</div>
+                                            <small class="text-muted">{{ "%.1f"|format(percentage) }}%</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-chart-pie fa-3x text-muted mb-3"></i>
+                        <p class="text-muted mb-3">No income set yet. Apply a budget template to get started.</p>
+                        <a href="{{ url_for('budget_templates') }}" class="btn">
+                            <i class="fas fa-magic me-2"></i>Apply Budget Template
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Scripts -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set dynamic progress bar widths
+    const progressBars = document.querySelectorAll('.progress-dynamic');
+    progressBars.forEach(function(bar) {
+        const width = bar.getAttribute('data-width');
+        if (width) {
+            bar.style.width = width + '%';
+        }
+    });
+
+    // Expense Chart Script - Enhanced with better error handling and styling
+    const chartCanvas = document.getElementById('expenseChart');
+    if (chartCanvas) {
+        try {
+            const ctx = chartCanvas.getContext('2d');
+
+            // Get expense breakdown data from data attributes with validation
+            const necessitiesTotal = parseFloat(chartCanvas.dataset.necessities) || 0;
+            const foodTotal = parseFloat(chartCanvas.dataset.food) || 0;
+            const entertainmentTotal = parseFloat(chartCanvas.dataset.entertainment) || 0;
+            const othersTotal = parseFloat(chartCanvas.dataset.others) || 0;
+
+            // Validate that we have data to display
+            const totalData = necessitiesTotal + foodTotal + entertainmentTotal + othersTotal;
+            if (totalData <= 0) {
+                console.warn('No expense data available for chart');
+                return;
+            }
+
+            // Filter out zero values and create labels/data arrays
+            const rawData = [
+                { label: 'Necessities', value: necessitiesTotal, color: '#000000' },
+                { label: 'Food', value: foodTotal, color: '#333333' },
+                { label: 'Entertainment & Leisure', value: entertainmentTotal, color: '#666666' },
+                { label: 'Others', value: othersTotal, color: '#999999' }
+            ];
+
+            const chartData = rawData.filter(item => item.value > 0);
+            const labels = chartData.map(item => item.label);
+            const data = chartData.map(item => item.value);
+            const colors = chartData.map(item => item.color);
+
+            const expenseData = {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: colors,
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverBorderWidth: 3,
+                    hoverOffset: 8
+                }]
+            };
+
+            // Destroy existing chart if it exists
+            if (window.expenseChart instanceof Chart) {
+                window.expenseChart.destroy();
+            }
+
+            window.expenseChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: expenseData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            display: false // We're using custom legend
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            borderColor: '#000000',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            displayColors: true,
+                            callbacks: {
+                                label: function(context) {
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((context.parsed * 100) / total).toFixed(1);
+                                    return `${context.label}: ₹${context.parsed.toLocaleString()} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true,
+                        duration: 1500,
+                        easing: 'easeInOutQuart'
+                    }
+                }
+            });
+        } catch (error) {
+            console.error('Error creating expense chart:', error);
+            // Fallback: show simple text summary if chart fails
+            const canvasContainer = chartCanvas.parentElement;
+            if (canvasContainer) {
+                canvasContainer.innerHTML = `
+                    <div class="text-center py-3">
+                        <i class="fas fa-chart-pie fa-2x text-muted mb-2"></i>
+                        <p class="text-muted small mb-0">Chart unavailable</p>
+                        <p class="text-muted small">Please refresh the page</p>
+                    </div>
+                `;
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

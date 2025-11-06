@@ -1,0 +1,423 @@
+{% extends "base.html" %}
+
+{% block title %}Investment Portfolio - Budget buds{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="mb-2">
+                        <i class="fas fa-chart-pie me-3"></i>
+                        Investment Portfolio
+                    </h1>
+                    <p class="text-muted mb-0">Track and manage your personal investments</p>
+                </div>
+                <div>
+                    <button class="btn" data-bs-toggle="modal" data-bs-target="#addInvestmentModal">
+                        <i class="fas fa-plus me-2"></i>Add Investment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-money-bill-wave fa-2x"></i>
+                    </div>
+                    <h6 class="card-title text-muted">Total Invested</h6>
+                    <h4 class="mb-0">₹{{ "{:,.0f}".format(portfolio_summary.get('total_invested', 0)) }}</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                    <h6 class="card-title text-muted">Current Value</h6>
+                    <h4 class="mb-0">₹{{ "{:,.0f}".format(portfolio_summary.get('total_current_value', 0)) }}</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-percentage fa-2x"></i>
+                    </div>
+                    <h6 class="card-title text-muted">Total Returns</h6>
+                    <h4 class="mb-0">
+                        <i class="fas {% if portfolio_summary.get('total_returns', 0) >= 0 %}fa-arrow-up{% else %}fa-arrow-down{% endif %} me-1"></i>
+                        {{ "{:+.1f}".format(portfolio_summary.get('total_returns_percentage', 0)) }}%
+                    </h4>
+                    <small class="text-muted">₹{{ "{:+,.0f}".format(portfolio_summary.get('total_returns', 0)) }}</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-wallet fa-2x"></i>
+                    </div>
+                    <h6 class="card-title text-muted">Holdings</h6>
+                    <h4 class="mb-0">{{ portfolio_summary.get('holdings_count', 0) }}</h4>
+                    <small class="text-muted">Active Investments</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Metrics -->
+    {% if portfolio_metrics.get('diversification_score', 0) > 0 %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-analytics me-2"></i>Portfolio Analysis
+                    </h5>
+
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <div class="metric-circle">
+                                    <span class="metric-value">{{ portfolio_metrics.diversification_score }}</span>
+                                    <span class="metric-label">Diversification</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h6>Risk Level</h6>
+                                <span class="badge">{{ portfolio_metrics.risk_level }}</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h6>Current Allocation</h6>
+                                <small>Equity: {{ portfolio_metrics.current_allocation.equity }}%</small><br>
+                                <small>Debt: {{ portfolio_metrics.current_allocation.debt }}%</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h6>Rebalancing</h6>
+                                {% if portfolio_metrics.rebalancing_needed %}
+                                <span class="badge" style="background-color: #f8f9fa; color: #000;">Needed</span>
+                                {% else %}
+                                <span class="badge" style="background-color: #f8f9fa; color: #000;">Optimal</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if portfolio_metrics.rebalancing_needed %}
+                    <div class="alert mt-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        {{ portfolio_metrics.rebalancing_suggestion }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Investment Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-cogs me-2"></i>Portfolio Actions
+                    </h5>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <button class="btn" onclick="updateAllPrices()">
+                                    <i class="fas fa-sync me-2"></i>Update All Prices
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <form method="POST" action="{{ url_for('investment_report') }}" class="d-inline">
+                                    <input type="hidden" name="format" value="csv">
+                                    <button type="submit" class="btn">
+                                        <i class="fas fa-file-download me-2"></i>Export Report
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investments List -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-list me-2"></i>Your Investments
+                    </h5>
+
+                    {% if investments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Investment</th>
+                                    <th>Type</th>
+                                    <th>Category</th>
+                                    <th>Invested</th>
+                                    <th>Current Value</th>
+                                    <th>Returns</th>
+                                    <th>Last Updated</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for investment in investments %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ investment.name }}</strong>
+                                        {% if investment.broker %}
+                                        <br><small class="text-muted">{{ investment.broker }}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <span class="badge">{{ investment.type }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge">{{ investment.category }}</span>
+                                    </td>
+                                    <td>₹{{ "{:,.0f}".format(investment.invested) }}</td>
+                                    <td>₹{{ "{:,.0f}".format(investment.current_value) }}</td>
+                                    <td>
+                                        <i class="fas {% if investment.returns >= 0 %}fa-arrow-up{% else %}fa-arrow-down{% endif %} me-1"></i>
+                                        <span>
+                                            {{ "{:+.1f}".format(investment.returns_percentage) }}%
+                                        </span>
+                                        <br>
+                                        <small>
+                                            {{ "{:+,.0f}".format(investment.returns) }}
+                                        </small>
+                                    </td>
+                                    <td>
+                                        {% if investment.last_updated != 'Never' %}
+                                        <small>{{ investment.last_updated }}</small>
+                                        {% else %}
+                                        <small class="text-muted">Not updated</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm" data-investment-id="{{ investment.id }}" onclick="updatePrice(this.getAttribute('data-investment-id'));">
+                                            <i class="fas fa-edit me-1"></i>Update Price
+                                        </button>
+                                        <div class="dropdown d-inline">
+                                            <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li>
+                                                    <form method="POST" action="{{ url_for('delete_investment', investment_id=investment.id) }}" class="d-inline">
+                                                        <button type="submit" class="dropdown-item"
+                                                                onclick="return confirm('Are you sure you want to remove this investment?')">
+                                                            <i class="fas fa-trash me-1"></i>Remove
+                                                        </button>
+                                                    </form>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-chart-pie fa-3x text-muted mb-3"></i>
+                        <h5>No Investments Added Yet</h5>
+                        <p class="text-muted">Start tracking your investment portfolio by adding your first investment.</p>
+                        <button class="btn" data-bs-toggle="modal" data-bs-target="#addInvestmentModal">
+                            <i class="fas fa-plus me-2"></i>Add Your First Investment
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Investment Modal -->
+<div class="modal fade" id="addInvestmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-plus me-2"></i>Add New Investment
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('add_investment') }}">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">Investment Name</label>
+                            <input type="text" class="form-control" id="name" name="name"
+                                   placeholder="e.g., HDFC Index Fund" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="investment_type" class="form-label">Investment Type</label>
+                            <select class="form-select" id="investment_type" name="investment_type" required>
+                                <option value="">Select Type</option>
+                                <option value="stocks">Stocks</option>
+                                <option value="mutual_funds">Mutual Funds</option>
+                                <option value="bonds">Bonds</option>
+                                <option value="etf">ETF</option>
+                                <option value="crypto">Cryptocurrency</option>
+                                <option value="fd">Fixed Deposit</option>
+                                <option value="ppf">PPF</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="equity">Equity</option>
+                                <option value="debt">Debt</option>
+                                <option value="hybrid">Hybrid</option>
+                                <option value="commodity">Commodity</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="purchase_date" class="form-label">Purchase Date</label>
+                            <input type="date" class="form-control" id="purchase_date" name="purchase_date" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="purchase_price" class="form-label">Purchase Price (₹)</label>
+                            <input type="number" class="form-control" id="purchase_price" name="purchase_price"
+                                   step="0.01" min="0.01" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label for="quantity" class="form-label">Quantity</label>
+                            <input type="number" class="form-control" id="quantity" name="quantity"
+                                   step="0.01" min="0.01" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label for="broker" class="form-label">Broker/Platform</label>
+                            <input type="text" class="form-control" id="broker" name="broker"
+                                   placeholder="e.g., Zerodha, Groww">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Notes (Optional)</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3"
+                                  placeholder="Additional notes about this investment"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn">
+                        <i class="fas fa-plus me-2"></i>Add Investment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Update Price Modal -->
+<div class="modal fade" id="updatePriceModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-edit me-2"></i>Update Current Price
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('update_investment_price') }}">
+                <div class="modal-body">
+                    <input type="hidden" id="update_investment_id" name="investment_id">
+
+                    <div class="mb-3">
+                        <label for="current_price" class="form-label">Current Price (₹)</label>
+                        <input type="number" class="form-control" id="current_price" name="current_price"
+                               step="0.01" min="0.01" required>
+                        <div class="form-text">Enter the current market price per unit</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn">
+                        <i class="fas fa-save me-2"></i>Update Price
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function updatePrice(investmentId) {
+    document.getElementById('update_investment_id').value = investmentId;
+    new bootstrap.Modal(document.getElementById('updatePriceModal')).show();
+}
+
+function updateAllPrices() {
+    // Placeholder for bulk price update functionality
+    alert('Bulk price update feature coming soon! Please update prices individually for now.');
+}
+
+// Set default purchase date to today
+document.getElementById('purchase_date').valueAsDate = new Date();
+
+// Auto-calculate total invested when price or quantity changes
+document.getElementById('purchase_price').addEventListener('input', calculateTotal);
+document.getElementById('quantity').addEventListener('input', calculateTotal);
+
+function calculateTotal() {
+    const price = parseFloat(document.getElementById('purchase_price').value) || 0;
+    const quantity = parseFloat(document.getElementById('quantity').value) || 0;
+    const total = price * quantity;
+
+    // Show calculated total (you could add a display field here)
+    console.log('Total invested would be: ₹' + total.toFixed(2));
+}
+</script>
+{% endblock %}

@@ -1,0 +1,494 @@
+{% extends "base.html" %}
+
+{% block title %}Savings Calculator - Budget buds{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-calculator me-2"></i>Savings Calculator
+        </h2>
+    </div>
+</div>
+
+<!-- Calculator Selection -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5>Choose Calculator Type</h5>
+                <div class="row">
+                    <div class="col-md-3">
+                        <button class="btn w-100 mb-2" onclick="showCalculator('budget_based')">
+                            <i class="fas fa-magic me-2"></i>Budget-Based
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn w-100 mb-2" onclick="showCalculator('compound_interest')">
+                            <i class="fas fa-chart-line me-2"></i>Compound Interest
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn w-100 mb-2" onclick="showCalculator('time_to_goal')">
+                            <i class="fas fa-clock me-2"></i>Time to Goal
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn w-100 mb-2" onclick="showCalculator('monthly_savings')">
+                            <i class="fas fa-coins me-2"></i>Monthly Savings
+                        </button>
+                    </div>
+                </div>
+                {% if budget_method %}
+                <p class="text-muted small mt-2">Current Budget Method: {{ budget_method }} ({{ "%.1f"|format(savings_percentage) }}% savings recommended)</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Budget-Based Savings Calculator -->
+<div id="budget_based" class="calculator-section">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-magic me-2"></i>Budget-Based Savings Calculator
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="budgetForm">
+                        <div class="mb-3">
+                            <label for="budget_income" class="form-label">Monthly Income (₹)</label>
+                            <input type="number" class="form-control" id="budget_income" name="budget_income"
+                                   step="0.01" value="50000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Current Budget Method: {{ budget_method }}</label>
+                            <div class="alert alert-info">
+                                <small>Recommended Savings: {{ "%.1f"|format(savings_percentage) }}% of income (₹{{ "{:,.0f}".format((savings_percentage / 100) * 50000) }})</small>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn w-100" onclick="calculateBudgetSavings()">
+                            <i class="fas fa-calculator me-2"></i>Calculate Savings Plan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>Budget-Based Savings Plan
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="budgetResults">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-magic fa-2x mb-3"></i>
+                            <p>Enter your income and click Calculate to see your budget-based savings plan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Compound Interest Calculator -->
+<div id="compound_interest" class="calculator-section" style="display: none;">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-line me-2"></i>Compound Interest Calculator
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="compoundForm">
+                        <div class="mb-3">
+                            <label for="principal" class="form-label">Initial Investment (₹)</label>
+                            <input type="number" class="form-control" id="principal" name="principal"
+                                   step="0.01" value="10000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="monthly_contribution" class="form-label">Monthly Contribution (₹)</label>
+                            <input type="number" class="form-control" id="monthly_contribution" name="monthly_contribution"
+                                   step="0.01" value="1000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="annual_rate" class="form-label">Annual Interest Rate (%)</label>
+                            <input type="number" class="form-control" id="annual_rate" name="annual_rate"
+                                   step="0.01" value="7" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="years" class="form-label">Investment Period (Years)</label>
+                            <input type="number" class="form-control" id="years" name="years"
+                                   value="10" required>
+                        </div>
+
+                        <button type="button" class="btn w-100" onclick="calculateCompoundInterest()">
+                            <i class="fas fa-calculator me-2"></i>Calculate
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>Results
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="compoundResults">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-calculator fa-2x mb-3"></i>
+                            <p>Enter values and click Calculate to see results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Time to Goal Calculator -->
+<div id="time_to_goal" class="calculator-section" style="display: none;">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-clock me-2"></i>Time to Goal Calculator
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="timeForm">
+                        <div class="mb-3">
+                            <label for="current_savings" class="form-label">Current Savings (₹)</label>
+                            <input type="number" class="form-control" id="current_savings" name="current_savings"
+                                   step="0.01" value="50000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="monthly_savings" class="form-label">Monthly Savings (₹)</label>
+                            <input type="number" class="form-control" id="monthly_savings" name="monthly_savings"
+                                   step="0.01" value="10000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="target_amount" class="form-label">Target Amount (₹)</label>
+                            <input type="number" class="form-control" id="target_amount" name="target_amount"
+                                   step="0.01" value="500000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="savings_rate" class="form-label">Expected Annual Return (%)</label>
+                            <input type="number" class="form-control" id="savings_rate" name="savings_rate"
+                                   step="0.01" value="7" required>
+                        </div>
+
+                        <button type="button" class="btn w-100" onclick="calculateTimeToGoal()">
+                            <i class="fas fa-calculator me-2"></i>Calculate Time to Goal
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>Results
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="timeResults">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-clock fa-2x mb-3"></i>
+                            <p>Enter values and click Calculate to see results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Monthly Savings Calculator -->
+<div id="monthly_savings" class="calculator-section" style="display: none;">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-coins me-2"></i>Monthly Savings Calculator
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="savingsForm">
+                        <div class="mb-3">
+                            <label for="savings_target" class="form-label">Savings Target (₹)</label>
+                            <input type="number" class="form-control" id="savings_target" name="savings_target"
+                                   step="0.01" value="1000000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="savings_period" class="form-label">Time Period (Years)</label>
+                            <input type="number" class="form-control" id="savings_period" name="savings_period"
+                                   value="10" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="savings_return_rate" class="form-label">Expected Annual Return (%)</label>
+                            <input type="number" class="form-control" id="savings_return_rate" name="savings_return_rate"
+                                   step="0.01" value="7" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="initial_savings" class="form-label">Initial Investment (₹)</label>
+                            <input type="number" class="form-control" id="initial_savings" name="initial_savings"
+                                   step="0.01" value="50000">
+                        </div>
+
+                        <button type="button" class="btn w-100" onclick="calculateMonthlySavings()">
+                            <i class="fas fa-calculator me-2"></i>Calculate Required Savings
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>Results
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="savingsResults">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-coins fa-2x mb-3"></i>
+                            <p>Enter values and click Calculate to see results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showCalculator(type) {
+    // Hide all calculators
+    document.querySelectorAll('.calculator-section').forEach(section => {
+        section.style.display = 'none';
+    });
+
+    // Show selected calculator
+    document.getElementById(type).style.display = 'block';
+}
+
+function calculateBudgetSavings() {
+    const income = parseFloat(document.getElementById('budget_income').value);
+    const savingsPercent = parseFloat('{{ savings_percentage | string }}');
+
+    if (isNaN(income) || income <= 0) {
+        document.getElementById('budgetResults').innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                Please enter a valid monthly income.
+            </div>
+        `;
+        return;
+    }
+
+    const recommendedSavings = (income * savingsPercent) / 100;
+    const remainingIncome = income - recommendedSavings;
+
+    document.getElementById('budgetResults').innerHTML = `
+        <div class="text-center">
+            <h5>Budget-Based Savings Plan</h5>
+            <p class="text-muted">Based on {{ budget_method }} (${savingsPercent}% savings)</p>
+            <div class="row mt-3">
+                <div class="col-md-4">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h6>Monthly Income</h6>
+                            <h4>₹${income.toLocaleString()}</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <h6>Recommended Savings</h6>
+                            <h4>₹${recommendedSavings.toLocaleString()}</h4>
+                            <small>${savingsPercent}% of income</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-info text-white">
+                        <div class="card-body">
+                            <h6>Remaining for Expenses</h6>
+                            <h4>₹${remainingIncome.toLocaleString()}</h4>
+                            <small>${(100 - savingsPercent)}% of income</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+async function calculateCompoundInterest() {
+    const formData = new FormData(document.getElementById('compoundForm'));
+    const data = {
+        calc_type: 'compound_interest',
+        principal: parseFloat(formData.get('principal')),
+        monthly_contribution: parseFloat(formData.get('monthly_contribution')),
+        annual_rate: parseFloat(formData.get('annual_rate')),
+        years: parseInt(formData.get('years'))
+    };
+
+    try {
+        const response = await fetch('/calculate-savings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            document.getElementById('compoundResults').innerHTML = `
+                <div class="text-center">
+                    <h5>Investment Growth Projection</h5>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6>Total Invested</h6>
+                                    <h4>₹${result.total_invested.toLocaleString()}</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6>Total Interest</h6>
+                                    <h4>₹${result.total_interest.toLocaleString()}</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6>Future Value</h6>
+                                    <h4>₹${result.future_value.toLocaleString()}</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            document.getElementById('compoundResults').innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Error: ${result.error}
+                </div>
+            `;
+        }
+    } catch (error) {
+        document.getElementById('compoundResults').innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                Calculation failed. Please try again.
+            </div>
+        `;
+    }
+}
+
+async function calculateTimeToGoal() {
+    const formData = new FormData(document.getElementById('timeForm'));
+    const data = {
+        calc_type: 'time_to_goal',
+        current_savings: parseFloat(formData.get('current_savings')),
+        monthly_savings: parseFloat(formData.get('monthly_savings')),
+        target_amount: parseFloat(formData.get('target_amount')),
+        annual_rate: parseFloat(formData.get('savings_rate'))
+    };
+
+    try {
+        const response = await fetch('/calculate-savings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            document.getElementById('timeResults').innerHTML = `
+                <div class="text-center">
+                    <h5>Time to Reach Goal</h5>
+                    <div class="mt-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6>Time Required</h6>
+                                <h4>${result.years_needed} years<br><small>(${result.months_needed} months)</small></h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            document.getElementById('timeResults').innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Error: ${result.error}
+                </div>
+            `;
+        }
+    } catch (error) {
+        document.getElementById('timeResults').innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                Calculation failed. Please try again.
+            </div>
+        `;
+    }
+}
+
+async function calculateMonthlySavings() {
+    // This would require a different endpoint or calculation method
+    // For now, show a message that this feature is coming soon
+    document.getElementById('savingsResults').innerHTML = `
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            Monthly Savings Calculator feature coming soon!
+        </div>
+    `;
+}
+</script>
+{% endblock %}

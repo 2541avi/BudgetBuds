@@ -1,0 +1,895 @@
+{% extends "base.html" %}
+
+{% block title %}Financial Literacy Course - Budget buds{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Course Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center py-5">
+                    <h1 class="display-4 mb-3">
+                        <i class="fas fa-graduation-cap me-3"></i>
+                        Financial Literacy Course
+                    </h1>
+                    <p class="lead mb-4">A comprehensive program covering essential personal finance concepts</p>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <p class="mb-0">This course provides comprehensive knowledge about personal finance, from basic concepts to practical money management skills. Through structured lessons and interactive activities, participants will develop essential financial competencies for lifelong success.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Overview -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">
+                        <i class="fas fa-book-open me-2"></i>Course Overview
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Learning Objectives</h5>
+                            <ul class="list-unstyled">
+                                <li>Understanding money and banking systems</li>
+                                <li>Learning various payment methods and transactions</li>
+                                <li>Developing budgeting and spending skills</li>
+                                <li>Exploring loans, insurance, and investment concepts</li>
+                                <li>Understanding financial markets and trading</li>
+                                <li>Learning to identify and avoid financial scams</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Course Structure</h5>
+                            <ul class="list-unstyled">
+                                <li>9 comprehensive lessons with detailed content</li>
+                                <li>Interactive activities and practical exercises</li>
+                                <li>Real-world examples and case studies</li>
+                                <li>Post-course project for hands-on experience</li>
+                                <li>Progressive skill development approach</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lessons Navigation -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">
+                        <i class="fas fa-list me-2"></i>Course Lessons
+                    </h4>
+                    <div class="row">
+                        <!-- Lesson 1 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="lesson-card" data-bs-toggle="collapse" data-bs-target="#lesson1" aria-expanded="false">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="lesson-number mb-3">1</div>
+                                        <h6 class="card-title">Introduction to Financial Literacy</h6>
+                                        <p class="card-text small text-muted">Understanding the importance and basics of financial management</p>
+                                        <i class="fas fa-chevron-down lesson-expand-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lesson 2 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="lesson-card" data-bs-toggle="collapse" data-bs-target="#lesson2" aria-expanded="false">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="lesson-number mb-3">2</div>
+                                        <h6 class="card-title">Introduction to Money</h6>
+                                        <p class="card-text small text-muted">Evolution of money and the barter system</p>
+                                        <i class="fas fa-chevron-down lesson-expand-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lesson 3 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="lesson-card" data-bs-toggle="collapse" data-bs-target="#lesson3" aria-expanded="false">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="lesson-number mb-3">3</div>
+                                        <h6 class="card-title">Introduction to Banking</h6>
+                                        <p class="card-text small text-muted">How banks work and basic banking operations</p>
+                                        <i class="fas fa-chevron-down lesson-expand-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lesson 4 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="lesson-card" data-bs-toggle="collapse" data-bs-target="#lesson4" aria-expanded="false">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="lesson-number mb-3">4</div>
+                                        <h6 class="card-title">Payment and Transactions</h6>
+                                        <p class="card-text small text-muted">Different methods of payment and transactions</p>
+                                        <i class="fas fa-chevron-down lesson-expand-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lesson 5 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="lesson-card" data-bs-toggle="collapse" data-bs-target="#lesson5" aria-expanded="false">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="lesson-number mb-3">5</div>
+                                        <h6 class="card-title">Budgeting and Spending</h6>
+                                        <p class="card-text small text-muted">Importance of budgeting and savings</p>
+                                        <i class="fas fa-chevron-down lesson-expand-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lesson 6 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="lesson-card" data-bs-toggle="collapse" data-bs-target="#lesson6" aria-expanded="false">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="lesson-number mb-3">6</div>
+                                        <h6 class="card-title">Loans and Insurance</h6>
+                                        <p class="card-text small text-muted">Understanding loans and insurance concepts</p>
+                                        <i class="fas fa-chevron-down lesson-expand-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lesson 7 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="lesson-card" data-bs-toggle="collapse" data-bs-target="#lesson7" aria-expanded="false">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="lesson-number mb-3">7</div>
+                                        <h6 class="card-title">Introduction to Investment</h6>
+                                        <p class="card-text small text-muted">What are investments and different investment modes</p>
+                                        <i class="fas fa-chevron-down lesson-expand-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lesson 8 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="lesson-card" data-bs-toggle="collapse" data-bs-target="#lesson8" aria-expanded="false">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="lesson-number mb-3">8</div>
+                                        <h6 class="card-title">Understanding Financial Markets</h6>
+                                        <p class="card-text small text-muted">Exploring financial markets and trading</p>
+                                        <i class="fas fa-chevron-down lesson-expand-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lesson 9 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="lesson-card" data-bs-toggle="collapse" data-bs-target="#lesson9" aria-expanded="false">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="lesson-number mb-3">9</div>
+                                        <h6 class="card-title">Financial Scams and Frauds</h6>
+                                        <p class="card-text small text-muted">Protecting against financial scams and frauds</p>
+                                        <i class="fas fa-chevron-down lesson-expand-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lesson Content -->
+    <div class="row">
+        <div class="col-12">
+            <!-- Lesson 1 -->
+            <div class="collapse lesson-content" id="lesson1">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-book me-2"></i>Lesson 1: Introduction to Financial Literacy
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Learning Objective</h5>
+                                <p>To understand the basic concepts and importance of financial literacy in daily life.</p>
+
+                                <h5>Lesson Structure</h5>
+                                <div class="mb-3">
+                                    <h6>Introduction and Icebreaker (10 minutes)</h6>
+                                    <p><strong>Welcome and Overview:</strong> Welcome the students and provide an introduction to the course instructor.</p>
+                                    <p><strong>Opening Discussion:</strong> Begin with an icebreaker activity to understand students' current perceptions about money management. Ask students to share their thoughts on what they would do with a specific amount of money.</p>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>Understanding Financial Literacy (15 minutes)</h6>
+                                    <p><strong>Core Definition:</strong> Financial literacy refers to the knowledge and skills required to make informed and effective financial decisions throughout one's life.</p>
+                                    <p><strong>Practical Examples:</strong> Illustrate with relatable scenarios such as managing weekly allowance, planning purchases, or interpreting simple financial statements.</p>
+                                    <p><strong>Interactive Discussion:</strong> Engage students in conversation about their experiences with money and how financial literacy could impact their future decisions.</p>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>Why Financial Literacy Matters (15 minutes)</h6>
+                                    <p><strong>Storytelling Approach:</strong> Present a comparative narrative about two characters with different approaches to money management - one who saves strategically and another who spends impulsively.</p>
+                                    <p><strong>Real-World Applications:</strong> Discuss practical situations where financial literacy plays a crucial role, including debt avoidance, goal setting, and long-term financial planning.</p>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>Essential Financial Terminology (15 minutes)</h6>
+                                    <p>Introduce fundamental financial concepts that form the foundation of the course:</p>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <ul>
+                                                <li><strong>Budget:</strong> A financial plan for managing income and expenses</li>
+                                                <li><strong>Savings:</strong> Money set aside for future use or emergencies</li>
+                                                <li><strong>Interest:</strong> The cost of borrowing money or return on savings</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <ul>
+                                                <li><strong>Loan:</strong> Money borrowed that must be repaid with interest</li>
+                                                <li><strong>Investment:</strong> Using money to purchase assets with expectation of future returns</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5>Learning Activities</h5>
+                                <ul>
+                                    <li><strong>Money Decision Exercise:</strong> Students explore different ways they might use a given amount of money</li>
+                                    <li><strong>Story Analysis:</strong> Group discussion on lessons learned from comparative financial scenarios</li>
+                                    <li><strong>Terminology Review:</strong> Interactive review of key financial concepts</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Key Learning Outcomes</h6>
+                                        <ul>
+                                            <li>Understand the fundamental principles of financial literacy</li>
+                                            <li>Recognize the importance of informed financial decision-making</li>
+                                            <li>Familiarity with basic financial terminology</li>
+                                            <li>Awareness of how saving impacts financial goal achievement</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 2 -->
+            <div class="collapse lesson-content" id="lesson2">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-book me-2"></i>Lesson 2: Introduction to Money
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Learning Objective</h5>
+                                <p>To help students understand the historical development of money, from barter systems to modern currency, and its fundamental characteristics.</p>
+
+                                <h5>Core Concepts</h5>
+                                <div class="mb-3">
+                                    <h6>The Barter System</h6>
+                                    <p><strong>Definition:</strong> The barter system is the direct exchange of goods and services between parties without the use of money as an intermediary.</p>
+                                    <p><strong>Key Challenges:</strong></p>
+                                    <ul>
+                                        <li>Double coincidence of wants - both parties must desire what the other offers</li>
+                                        <li>Indivisibility of goods - some items cannot be divided for fair exchange</li>
+                                        <li>Lack of common measure of value - difficulty in determining fair exchange rates</li>
+                                        <li>Spoilage and storage issues with certain goods</li>
+                                    </ul>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>The Evolution of Money</h6>
+                                    <p><strong>Historical Progression:</strong> Money has evolved through several stages to address the limitations of barter systems:</p>
+                                    <ul>
+                                        <li><strong>Commodity Money:</strong> Valuable goods like cattle, grains, or shells used as currency</li>
+                                        <li><strong>Metal Money:</strong> Precious metals such as gold, silver, and copper valued for their scarcity</li>
+                                        <li><strong>Coinage:</strong> Standardized metal coins issued by governments with guaranteed weight and purity</li>
+                                        <li><strong>Paper Money:</strong> Government-issued banknotes representing value</li>
+                                        <li><strong>Digital Money:</strong> Modern electronic forms including credit cards and digital currencies</li>
+                                    </ul>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>Essential Characteristics of Money</h6>
+                                    <p>For any medium to function effectively as money, it must possess certain key properties:</p>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <ul>
+                                                <li><strong>Durability:</strong> Must withstand repeated use</li>
+                                                <li><strong>Portability:</strong> Easy to carry and transport</li>
+                                                <li><strong>Divisibility:</strong> Can be divided into smaller units</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <ul>
+                                                <li><strong>Uniformity:</strong> Consistent quality and value</li>
+                                                <li><strong>Acceptability:</strong> Widely accepted as payment</li>
+                                                <li><strong>Limited Supply:</strong> Controlled availability to maintain value</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5>Educational Activities</h5>
+                                <ul>
+                                    <li><strong>Barter Simulation:</strong> Students participate in a structured trading activity using classroom items to experience barter challenges firsthand</li>
+                                    <li><strong>Money Timeline Project:</strong> Students create a visual timeline showing the historical development of money</li>
+                                    <li><strong>Characteristics Analysis:</strong> Group discussion on why modern money meets the criteria for effective currency</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Understanding Currency</h6>
+                                        <ul>
+                                            <li>Money serves as a medium of exchange, unit of account, and store of value</li>
+                                            <li>Currency represents the physical manifestation of money within a country</li>
+                                            <li>The barter system's limitations led to the development of money</li>
+                                            <li>Different nations use different currencies as their standard medium of exchange</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 3 -->
+            <div class="collapse lesson-content" id="lesson3">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-book me-2"></i>Lesson 3: Introduction to Banking
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Learning Objective</h5>
+                                <p>To provide students with a comprehensive understanding of banking institutions, their functions, and how individuals can effectively utilize banking services.</p>
+
+                                <h5>Fundamental Concepts</h5>
+                                <div class="mb-3">
+                                    <h6>Understanding Banking Institutions</h6>
+                                    <p><strong>Definition:</strong> Banks are financial intermediaries that accept deposits, provide loans, and offer various financial services to individuals, businesses, and governments.</p>
+                                    <p><strong>Types of Banks:</strong></p>
+                                    <ul>
+                                        <li><strong>Commercial Banks:</strong> Full-service banks offering checking accounts, loans, and investment services</li>
+                                        <li><strong>Savings Banks:</strong> Institutions focused primarily on savings accounts and mortgage lending</li>
+                                        <li><strong>Credit Unions:</strong> Member-owned financial cooperatives providing similar services to banks</li>
+                                    </ul>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>Primary Functions of Banks</h6>
+                                    <p>Banks serve multiple essential roles in the economy:</p>
+                                    <ul>
+                                        <li><strong>Deposit Services:</strong> Safekeeping of customer funds with interest earnings potential</li>
+                                        <li><strong>Lending Operations:</strong> Providing loans to individuals and businesses for various purposes</li>
+                                        <li><strong>Payment Systems:</strong> Facilitating transactions through checks, cards, and electronic transfers</li>
+                                        <li><strong>Financial Advisory:</strong> Offering guidance on financial products and services</li>
+                                    </ul>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>Basic Banking Procedures</h6>
+                                    <p><strong>Account Establishment:</strong> The process of opening a bank account involves selecting an appropriate institution, providing necessary identification and documentation, completing application forms, and making an initial deposit.</p>
+                                    <p><strong>Deposit Process:</strong> Customers can add funds to their accounts through teller services, ATM deposits, or electronic transfers, with proper documentation for record-keeping.</p>
+                                    <p><strong>Transfer Mechanisms:</strong> Modern banking offers multiple methods for moving money between accounts, including online banking platforms, mobile applications, and traditional wire transfers.</p>
+                                    <p><strong>Withdrawal Procedures:</strong> Account holders can access their funds through various channels including bank tellers, automated teller machines, and electronic payment systems.</p>
+                                </div>
+
+                                <h5>Educational Activities</h5>
+                                <ul>
+                                    <li><strong>Banking Simulation:</strong> Students participate in role-playing exercises as bank staff and customers</li>
+                                    <li><strong>Transaction Practice:</strong> Hands-on activities with mock banking forms and procedures</li>
+                                    <li><strong>Service Analysis:</strong> Group discussions on different types of banking services and their purposes</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Banking Safety and Regulation</h6>
+                                        <ul>
+                                            <li>Banks operate under strict government regulations to ensure financial stability</li>
+                                            <li>Deposit insurance programs protect customer funds up to specified limits</li>
+                                            <li>Regular audits and oversight help maintain public confidence in the banking system</li>
+                                            <li>Banks provide a secure environment for financial transactions and wealth management</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 4 -->
+            <div class="collapse lesson-content" id="lesson4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-book me-2"></i>Lesson 4: Payment and Transactions
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Learning Objective</h5>
+                                <p>To provide students with comprehensive knowledge about various payment methods and transaction systems available in modern economies.</p>
+
+                                <h5>Payment Methodologies</h5>
+                                <div class="mb-3">
+                                    <h6>Traditional Payment Systems</h6>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card border-0 bg-light mb-3">
+                                                <div class="card-body">
+                                                    <h6>Cash Transactions</h6>
+                                                    <p class="small">Physical currency including coins and banknotes</p>
+                                                    <p class="mb-0"><strong>Characteristics:</strong> Immediate settlement, universal acceptance, no intermediary required</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card border-0 bg-light mb-3">
+                                                <div class="card-body">
+                                                    <h6>Check Payments</h6>
+                                                    <p class="small">Written instruments directing banks to make payments</p>
+                                                    <p class="mb-0"><strong>Characteristics:</strong> Paper-based record, suitable for large amounts, processing time required</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>Card-Based Payment Systems</h6>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card border-0 bg-light mb-3">
+                                                <div class="card-body">
+                                                    <h6>Debit Cards</h6>
+                                                    <p class="small">Payment cards linked directly to bank accounts</p>
+                                                    <p class="mb-0"><strong>Features:</strong> Immediate fund transfer, spending limited to account balance, no interest charges</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card border-0 bg-light mb-3">
+                                                <div class="card-body">
+                                                    <h6>Credit Cards</h6>
+                                                    <p class="small">Payment cards allowing borrowing within approved limits</p>
+                                                    <p class="mb-0"><strong>Features:</strong> Extended payment terms, potential rewards, interest charges if not paid in full</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>Digital Payment Solutions</h6>
+                                    <p><strong>Modern Electronic Systems:</strong></p>
+                                    <ul>
+                                        <li><strong>UPI (Unified Payments Interface):</strong> Real-time inter-bank transfer system enabling instant money movement between accounts</li>
+                                        <li><strong>Mobile Wallets:</strong> Digital applications that store payment information for quick transactions</li>
+                                        <li><strong>Online Banking Platforms:</strong> Internet-based systems for managing financial transactions</li>
+                                        <li><strong>Contactless Payments:</strong> Near-field communication technology for touch-free transactions</li>
+                                    </ul>
+                                </div>
+
+                                <h5>Payment System Analysis</h5>
+                                <p>When selecting payment methods, consider factors such as:</p>
+                                <ul>
+                                    <li>Transaction speed and convenience requirements</li>
+                                    <li>Security considerations and fraud protection</li>
+                                    <li>Associated costs and fees</li>
+                                    <li>Record-keeping and documentation needs</li>
+                                    <li>Technological infrastructure availability</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Payment Best Practices</h6>
+                                        <ul>
+                                            <li>Select appropriate payment methods based on specific transaction requirements</li>
+                                            <li>Maintain detailed records of all financial transactions</li>
+                                            <li>Understand fee structures and additional charges</li>
+                                            <li>Implement security measures to protect payment information</li>
+                                            <li>Regularly review transaction history for accuracy</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 5 -->
+            <div class="collapse lesson-content" id="lesson5">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-book me-2"></i>Lesson 5: Budgeting and Spending
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Learning Objective</h5>
+                                <p>To equip students with essential budgeting skills and understanding of responsible financial management practices.</p>
+
+                                <h5>Core Financial Concepts</h5>
+                                <div class="mb-3">
+                                    <h6>Understanding Income and Expenses</h6>
+                                    <p><strong>Income:</strong> Financial resources received from various sources including employment, allowances, gifts, or investment returns.</p>
+                                    <p><strong>Expenses:</strong> Financial outflows for goods and services, categorized as either essential needs or discretionary wants.</p>
+                                    <p><strong>Net Position:</strong> The difference between total income and total expenses determines financial health.</p>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>Distinguishing Needs from Wants</h6>
+                                    <p><strong>Essential Needs:</strong> Fundamental requirements for survival and basic well-being, including food, shelter, clothing, and healthcare.</p>
+                                    <p><strong>Discretionary Wants:</strong> Non-essential items and experiences that enhance lifestyle but are not critical for survival.</p>
+                                    <p><strong>Decision Framework:</strong> Understanding this distinction helps prioritize spending and maintain financial balance.</p>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6>Budget Development Process</h6>
+                                    <p>Creating an effective budget involves systematic planning and disciplined execution:</p>
+                                    <ol>
+                                        <li><strong>Income Assessment:</strong> Catalog all sources of income and determine total available funds</li>
+                                        <li><strong>Essential Expense Planning:</strong> Allocate funds for critical needs first</li>
+                                        <li><strong>Discretionary Spending:</strong> Allocate remaining funds for wants after needs are met</li>
+                                        <li><strong>Savings Allocation:</strong> Set aside portion of income for future goals and emergencies</li>
+                                        <li><strong>Monitoring and Adjustment:</strong> Track actual spending and adjust budget as needed</li>
+                                    </ol>
+                                </div>
+
+                                <h5>Savings Strategies</h5>
+                                <p><strong>Fundamental Principles:</strong></p>
+                                <ul>
+                                    <li><strong>Priority Saving:</strong> Set aside savings before allocating funds for discretionary spending</li>
+                                    <li><strong>Goal Setting:</strong> Establish clear savings objectives to maintain motivation</li>
+                                    <li><strong>Expense Tracking:</strong> Monitor spending patterns to identify areas for improvement</li>
+                                    <li><strong>Impulse Control:</strong> Develop discipline to avoid unnecessary purchases</li>
+                                </ul>
+
+                                <h5>Practical Learning Activities</h5>
+                                <ul>
+                                    <li><strong>Personal Budget Development:</strong> Students create individualized spending plans</li>
+                                    <li><strong>Comparative Analysis:</strong> Case studies examining different financial management approaches</li>
+                                    <li><strong>Savings Goal Setting:</strong> Exercises in establishing and planning for financial objectives</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Budgeting Guidelines</h6>
+                                        <ul>
+                                            <li>Establish clear priorities by distinguishing between needs and wants</li>
+                                            <li>Consistently allocate a percentage of all income to savings</li>
+                                            <li>Regularly review and adjust budget based on changing circumstances</li>
+                                            <li>Exercise thoughtful consideration before making purchasing decisions</li>
+                                            <li>Maintain detailed records of all financial transactions</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 6 -->
+            <div class="collapse lesson-content" id="lesson6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-book me-2"></i>Lesson 6: Loans and Insurance
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Learning Objective</h5>
+                                <p>To provide students with fundamental understanding of lending, borrowing, and risk management through insurance products.</p>
+
+                                <h5>Understanding Credit and Lending</h5>
+                                <p><strong>Credit Fundamentals:</strong> Credit represents the ability to borrow money with the expectation of future repayment. This system enables individuals and businesses to make purchases and investments that would otherwise be beyond their immediate financial capacity.</p>
+
+                                <p><strong>Interest Mechanics:</strong> Interest serves as compensation to lenders for the risk and time value of money. The interest rate determines the cost of borrowing and can significantly impact the total amount repaid over the life of a loan.</p>
+
+                                <h5>Insurance Principles</h5>
+                                <p><strong>Risk Management:</strong> Insurance operates on the principle of risk pooling, where many individuals contribute small amounts to protect against potentially large financial losses.</p>
+
+                                <p><strong>Policy Types:</strong> Different insurance products address various risks including health, property, liability, and life insurance, each designed to provide financial protection against specific types of losses.</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Educational Focus</h6>
+                                        <ul>
+                                            <li>Understanding responsible borrowing practices</li>
+                                            <li>Recognizing the true cost of credit</li>
+                                            <li>Learning about risk management strategies</li>
+                                            <li>Developing awareness of insurance needs</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 7 -->
+            <div class="collapse lesson-content" id="lesson7">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-book me-2"></i>Lesson 7: Introduction to Investment
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Learning Objective</h5>
+                                <p>To introduce students to investment concepts, asset classes, and long-term wealth building strategies.</p>
+
+                                <h5>Investment Fundamentals</h5>
+                                <p><strong>Asset Classification:</strong> Investments can be categorized by their characteristics, risk profiles, and expected returns. Understanding the difference between assets and liabilities is crucial for building wealth.</p>
+
+                                <p><strong>Risk-Return Relationship:</strong> Generally, investments offering higher potential returns also carry higher levels of risk. Investment decisions should align with individual risk tolerance and time horizons.</p>
+
+                                <h5>Investment Vehicles</h5>
+                                <p><strong>Traditional Options:</strong> Established investment methods including savings accounts, fixed deposits, and government securities offer stability and modest returns.</p>
+
+                                <p><strong>Growth-Oriented Investments:</strong> Stocks, mutual funds, and other equity investments provide opportunities for higher returns but require careful research and monitoring.</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Investment Principles</h6>
+                                        <ul>
+                                            <li>Understanding compound growth potential</li>
+                                            <li>Importance of diversification</li>
+                                            <li>Long-term perspective in investing</li>
+                                            <li>Research and due diligence requirements</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 8 -->
+            <div class="collapse lesson-content" id="lesson8">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-book me-2"></i>Lesson 8: Understanding Financial Markets
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Learning Objective</h5>
+                                <p>To familiarize students with capital markets, trading mechanisms, and market dynamics that drive economic growth.</p>
+
+                                <h5>Market Structure</h5>
+                                <p><strong>Primary Markets:</strong> Markets where new securities are issued and sold for the first time, providing companies with fresh capital for expansion and operations.</p>
+
+                                <p><strong>Secondary Markets:</strong> Established markets where existing securities are traded among investors, providing liquidity and price discovery mechanisms.</p>
+
+                                <h5>Market Participants</h5>
+                                <p><strong>Key Players:</strong> Individual investors, institutional investors, brokers, market makers, and regulatory bodies all contribute to market efficiency and stability.</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Market Concepts</h6>
+                                        <ul>
+                                            <li>Understanding stock exchanges and their role</li>
+                                            <li>Price determination mechanisms</li>
+                                            <li>Market indices and their significance</li>
+                                            <li>Regulatory framework and investor protection</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 9 -->
+            <div class="collapse lesson-content" id="lesson9">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="fas fa-book me-2"></i>Lesson 9: Financial Scams and Frauds
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>Learning Objective</h5>
+                                <p>To develop awareness about financial fraud, common scams, and strategies for protecting personal financial information and assets.</p>
+
+                                <h5>Common Fraud Types</h5>
+                                <p><strong>Digital Threats:</strong> Phishing attacks, identity theft, and online scams that exploit technology and trust to gain access to financial information.</p>
+
+                                <p><strong>Investment Fraud:</strong> Schemes promising unrealistic returns or guaranteed profits that often result in significant financial losses for victims.</p>
+
+                                <h5>Prevention Strategies</h5>
+                                <p><strong>Vigilance and Education:</strong> Understanding common tactics used by fraudsters and developing healthy skepticism toward unsolicited financial opportunities.</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Protection Measures</h6>
+                                        <ul>
+                                            <li>Verifying sources before sharing information</li>
+                                            <li>Understanding legitimate investment opportunities</li>
+                                            <li>Reporting suspicious activities</li>
+                                            <li>Maintaining digital security practices</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post-Bootcamp Project -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3 class="mb-3">
+                        <i class="fas fa-project-diagram me-2"></i>Course Project
+                    </h3>
+                    <p class="lead mb-3">Apply your financial knowledge through practical experience with simulated trading</p>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <p class="mb-3">Experience real-world financial markets through the <strong><a href="https://www.howthemarketworks.com/" target="_blank" class="text-decoration-underline">HowTheMarketWorks</a></strong> educational platform, which provides a risk-free environment for learning stock market fundamentals.</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="https://www.howthemarketworks.com/" target="_blank" class="btn">
+                                    <i class="fas fa-external-link-alt me-2"></i>Access Platform
+                                </a>
+                                <button class="btn btn-outline-secondary">
+                                    <i class="fas fa-info-circle me-2"></i>Project Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Navigation -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5>Course Navigation</h5>
+                    <p class="text-muted mb-3">Select any lesson card above to access detailed content and learning materials</p>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <button class="btn btn-outline-primary" onclick="$('#lesson1').collapse('show'); $('html, body').animate({scrollTop: $('#lesson1').offset().top - 100}, 500);">
+                            <i class="fas fa-play me-1"></i>Begin Course
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="$('.lesson-content').collapse('hide')">
+                            <i class="fas fa-compress me-1"></i>Minimize All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.lesson-card {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.lesson-card:hover {
+    transform: translateY(-2px);
+}
+
+.lesson-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #000000;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 auto;
+}
+
+.lesson-expand-icon {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    transition: transform 0.3s ease;
+}
+
+.lesson-card[aria-expanded="true"] .lesson-expand-icon {
+    transform: rotate(180deg);
+}
+
+.lesson-content {
+    border: none;
+    box-shadow: none;
+}
+
+.card-header {
+    border-bottom: 1px solid #e0e0e0;
+    background: #f5f5f5;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-collapse other lessons when one is expanded
+    $('.lesson-card').on('click', function() {
+        const target = $(this).attr('data-bs-target');
+        $('.lesson-content').not(target).collapse('hide');
+    });
+
+    // Animate scroll to lesson when expanded
+    $('.lesson-content').on('shown.bs.collapse', function() {
+        $('html, body').animate({
+            scrollTop: $(this).offset().top - 100
+        }, 500);
+    });
+});
+</script>
+{% endblock %}

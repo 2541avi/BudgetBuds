@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Income & Expenses - Budget buds{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-money-bill-wave me-2"></i>Income & Expenses
+        </h2>
+
+        <!-- Template Applied Message -->
+        {% if session.get('budget_plan') %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            <strong>Template Applied!</strong> Budget template "{{ session.budget_plan.template_name }}" has been applied with monthly income ₹{{ session.budget_plan.monthly_income }}.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Income Form -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-coins me-2"></i>Monthly Income
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="income" class="form-label">Monthly Income (₹)</label>
+                        <input type="number" class="form-control" id="income" name="income"
+                               value="{{ session.budget_plan.monthly_income if session.get('budget_plan') else (budget_entry.income if budget_entry.income else 0) }}" step="0.01" required>
+                    </div>
+            </div>
+        </div>
+
+        <!-- Expenses Form -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-credit-card me-2"></i>Monthly Expenses
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Necessities -->
+                <h6 class="mb-3">
+                    <i class="fas fa-home me-1"></i>Necessities
+                </h6>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Rent</label>
+                        <input type="number" class="form-control" name="rent"
+                               value="{% if session.get('budget_plan') %}{{ (session.budget_plan.allocations.get('Necessities', 0) * 0.4) | round(2) }}{% else %}{{ expenses['Necessities']['Rent'] }}{% endif %}" step="0.01">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">EMI/Loans</label>
+                        <input type="number" class="form-control" name="emi_loans"
+                               value="{% if session.get('budget_plan') %}{{ (session.budget_plan.allocations.get('Necessities', 0) * 0.3) | round(2) }}{% else %}{{ expenses['Necessities']['EMI/Loans'] }}{% endif %}" step="0.01">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Utilities</label>
+                        <input type="number" class="form-control" name="utilities"
+                               value="{% if session.get('budget_plan') %}{{ (session.budget_plan.allocations.get('Necessities', 0) * 0.3) | round(2) }}{% else %}{{ expenses['Necessities']['Utilities'] }}{% endif %}" step="0.01">
+                    </div>
+                </div>
+
+                <!-- Food -->
+                <h6 class="mb-3">
+                    <i class="fas fa-utensils me-1"></i>Food
+                </h6>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Groceries</label>
+                        <input type="number" class="form-control" name="groceries"
+                               value="{% if session.get('budget_plan') %}{{ (session.budget_plan.allocations.get('Food', 0) * 0.7) | round(2) }}{% else %}{{ expenses['Food']['Groceries'] }}{% endif %}" step="0.01">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Dining Out</label>
+                        <input type="number" class="form-control" name="dining"
+                               value="{% if session.get('budget_plan') %}{{ (session.budget_plan.allocations.get('Food', 0) * 0.3) | round(2) }}{% else %}{{ expenses['Food']['Dining'] }}{% endif %}" step="0.01">
+                    </div>
+                </div>
+
+                <!-- Entertainment & Leisure -->
+                <h6 class="mb-3">
+                    <i class="fas fa-gamepad me-1"></i>Entertainment & Leisure
+                </h6>
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <label class="form-label">Entertainment</label>
+                        <input type="number" class="form-control" name="entertainment"
+                               value="{% if session.get('budget_plan') %}{{ session.budget_plan.allocations.get('Entertainment & Leisure', 0) | round(2) }}{% else %}{{ expenses['Entertainment & Leisure']['Entertainment'] }}{% endif %}" step="0.01">
+                    </div>
+                </div>
+
+                <!-- Others -->
+                <h6 class="mb-3">
+                    <i class="fas fa-box me-1"></i>Others
+                </h6>
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <label class="form-label">Other Expenses</label>
+                        <input type="number" class="form-control" name="other"
+                               value="{% if session.get('budget_plan') %}{{ session.budget_plan.allocations.get('Others', 0) | round(2) }}{% else %}{{ expenses['Others']['Other'] }}{% endif %}" step="0.01">
+                    </div>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn">
+                        <i class="fas fa-save me-2"></i>Update Income & Expenses
+                    </button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Card -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-pie me-2"></i>Summary
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if budget_entry.income %}
+                <div class="mb-3">
+                    <strong>Monthly Income:</strong>
+                    <span class="float-end">₹{{ budget_entry.income }}</span>
+                </div>
+
+                {% set total_exp = expenses['Necessities']['Rent'] + expenses['Necessities']['EMI/Loans'] + expenses['Necessities']['Utilities'] + expenses['Food']['Groceries'] + expenses['Food']['Dining'] + expenses['Entertainment & Leisure']['Entertainment'] + expenses['Others']['Other'] %}
+                <div class="mb-3">
+                    <strong>Total Expenses:</strong>
+                    <span class="float-end">₹{{ total_exp }}</span>
+                </div>
+
+                {% set savings = budget_entry.income - total_exp %}
+                <div class="mb-3">
+                    <strong>Monthly Savings:</strong>
+                    <span class="float-end">
+                        ₹{{ savings }}
+                    </span>
+                </div>
+
+                {% if budget_entry.income > 0 %}
+                {% set savings_rate = (savings / budget_entry.income) * 100 %}
+                <div class="mb-3">
+                    <strong>Savings Rate:</strong>
+                    <span class="float-end">
+                        {{ "%.1f"|format(savings_rate) }}%
+                    </span>
+                </div>
+                {% endif %}
+                {% else %}
+                <div class="text-center text-muted">
+                    <i class="fas fa-info-circle fa-2x mb-2"></i>
+                    <p>Set your income and expenses to see the summary</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}Budget Templates - Budget buds{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="mb-2">
+                        <i class="fas fa-clone me-3"></i>
+                        Budget Templates
+                    </h1>
+                    <p class="text-muted mb-0">Choose from proven budgeting strategies or create your own</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Templates -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-th-large me-2"></i>Available Templates
+                    </h5>
+
+                    <div class="row">
+                        {% for template in templates %}
+                        <div class="col-lg-6 col-md-12 mb-4">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <h6 class="card-title mb-1">{{ template.name }}</h6>
+                                            <p class="card-text text-muted small">{{ template.description }}</p>
+                                        </div>
+                                        <span class="badge">{{ template.key }}</span>
+                                    </div>
+
+                                    <!-- Template Preview -->
+                                    <div class="template-preview mb-3">
+                                        <div class="row text-center">
+                                            <div class="col-3">
+                                                <small class="text-muted">Needs</small>
+                                                <div class="fw-bold">{{ template.allocations['Necessities'] }}%</div>
+                                            </div>
+                                            <div class="col-3">
+                                                <small class="text-muted">Wants</small>
+                                                <div class="fw-bold">{{ template.allocations['Entertainment & Leisure'] }}%</div>
+                                            </div>
+                                            <div class="col-3">
+                                                <small class="text-muted">Savings</small>
+                                                <div class="fw-bold">{{ template.allocations.get('Others', 0) }}%</div>
+                                            </div>
+                                            <div class="col-3">
+                                                <small class="text-muted">Total</small>
+                                                <div class="fw-bold">100%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Apply Template Form -->
+                                    <form method="POST" action="{{ url_for('apply_budget_template') }}" class="text-center">
+                                        <input type="hidden" name="template_name" value="{{ template.key }}">
+                                        <div class="mb-3">
+                                            <label for="income_{{ template.key }}" class="form-label">Monthly Income (₹)</label>
+                                            <input type="number" class="form-control"
+                                                   id="income_{{ template.key }}" name="monthly_income"
+                                                   placeholder="Enter your monthly income" required>
+                                        </div>
+                                        <button type="submit" class="btn">
+                                            <i class="fas fa-magic me-2"></i>Apply This Template
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template Benefits -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-info-circle me-2"></i>Why Use Budget Templates?
+                    </h5>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center">
+                                <i class="fas fa-clock fa-2x text-muted mb-2"></i>
+                                <h6>Save Time</h6>
+                                <p class="text-muted small">Quickly set up your budget with proven strategies</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center">
+                                <i class="fas fa-chart-line fa-2x text-muted mb-2"></i>
+                                <h6>Proven Methods</h6>
+                                <p class="text-muted small">Based on financial planning best practices</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center">
+                                <i class="fas fa-target fa-2x text-muted mb-2"></i>
+                                <h6>Better Results</h6>
+                                <p class="text-muted small">Structured approach leads to better financial outcomes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Template Creation -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-edit me-2"></i>Create Custom Template
+                    </h5>
+                    <p class="text-muted">Design your own budget template tailored to your specific needs</p>
+
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="template_name" class="form-label">Template Name</label>
+                                <input type="text" class="form-control" id="template_name"
+                                       placeholder="e.g., My Custom Budget">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="template_description" class="form-label">Description</label>
+                                <input type="text" class="form-control" id="template_description"
+                                       placeholder="Brief description of your template">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="necessities_pct" class="form-label">Necessities (%)</label>
+                                <input type="number" class="form-control" id="necessities_pct"
+                                       placeholder="50" min="0" max="100" value="50">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="food_pct" class="form-label">Food (%)</label>
+                                <input type="number" class="form-control" id="food_pct"
+                                       placeholder="20" min="0" max="100" value="20">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="entertainment_pct" class="form-label">Entertainment (%)</label>
+                                <input type="number" class="form-control" id="entertainment_pct"
+                                       placeholder="15" min="0" max="100" value="15">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="others_pct" class="form-label">Others (%)</label>
+                                <input type="number" class="form-control" id="others_pct"
+                                       placeholder="15" min="0" max="100" value="15">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Total Percentage:</span>
+                                <span id="total_percentage">100%</span>
+                            </div>
+                            <div class="progress" style="height: 5px;">
+                                <div class="progress-bar" id="percentage_bar" style="width: 100%"></div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="button" class="btn" onclick="createCustomTemplate()">
+                                <i class="fas fa-save me-2"></i>Create Custom Template
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function createCustomTemplate() {
+    const name = document.getElementById('template_name').value;
+    const description = document.getElementById('template_description').value;
+    const necessities = parseInt(document.getElementById('necessities_pct').value) || 0;
+    const food = parseInt(document.getElementById('food_pct').value) || 0;
+    const entertainment = parseInt(document.getElementById('entertainment_pct').value) || 0;
+    const others = parseInt(document.getElementById('others_pct').value) || 0;
+
+    const total = necessities + food + entertainment + others;
+
+    if (total !== 100) {
+        alert('Percentages must sum to 100%. Current total: ' + total + '%');
+        return;
+    }
+
+    if (!name.trim()) {
+        alert('Please enter a template name');
+        return;
+    }
+
+    // Show preview of custom template
+    const preview = `
+Custom Template: ${name}
+Description: ${description}
+- Necessities: ${necessities}%
+- Food: ${food}%
+- Entertainment & Leisure: ${entertainment}%
+- Others: ${others}%
+Total: ${total}%
+    `;
+
+    alert('Custom template created successfully!\n\n' + preview);
+}
+
+// Update percentage display when inputs change
+document.querySelectorAll('#necessities_pct, #food_pct, #entertainment_pct, #others_pct').forEach(input => {
+    input.addEventListener('input', updatePercentageDisplay);
+});
+
+function updatePercentageDisplay() {
+    const necessities = parseInt(document.getElementById('necessities_pct').value) || 0;
+    const food = parseInt(document.getElementById('food_pct').value) || 0;
+    const entertainment = parseInt(document.getElementById('entertainment_pct').value) || 0;
+    const others = parseInt(document.getElementById('others_pct').value) || 0;
+
+    const total = necessities + food + entertainment + others;
+
+    document.getElementById('total_percentage').textContent = total + '%';
+
+    const bar = document.getElementById('percentage_bar');
+    if (total === 100) {
+        bar.style.backgroundColor = '#28a745';
+    } else if (total > 100) {
+        bar.style.backgroundColor = '#dc3545';
+    } else {
+        bar.style.backgroundColor = '#ffc107';
+    }
+
+    bar.style.width = Math.min(total, 100) + '%';
+}
+</script>
+{% endblock %}

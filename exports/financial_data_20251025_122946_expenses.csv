@@ -1,0 +1,6 @@
+id,budget_entry_id,category,subcategory,amount,description,created_at
+1,1,Necessities,Rent,8000.0,,2025-10-08T10:59:22.028921
+2,1,Necessities,Utilities,1200.0,,2025-10-08T10:59:22.028921
+3,1,Food,Groceries,3000.0,,2025-10-08T10:59:22.028921
+4,1,Food,Dining,2000.0,,2025-10-08T10:59:22.028921
+5,1,Entertainment & Leisure,Entertainment,1600.0,,2025-10-08T10:59:22.028921

@@ -1,0 +1,498 @@
+{% extends "base.html" %}
+
+{% block title %}AI Financial Suggestions - Budget buds{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="mb-2">
+                        <i class="fas fa-robot me-3"></i>
+                        AI Financial Insights
+                    </h1>
+                    <p class="text-muted mb-0">Personalized recommendations based on your financial data</p>
+                </div>
+                <div>
+                    <span class="badge status-badge">
+                        <i class="fas fa-brain me-1"></i>AI-Powered
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Financial Overview Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-money-bill-wave fa-2x"></i>
+                    </div>
+                    <h5 class="card-title text-muted">Monthly Income</h5>
+                    <h3 class="mb-0">₹{{ "{:,.0f}".format(total_income) }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-credit-card fa-2x"></i>
+                    </div>
+                    <h5 class="card-title text-muted">Monthly Expenses</h5>
+                    <h3 class="mb-0">₹{{ "{:,.0f}".format(total_expenses) }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-piggy-bank fa-2x"></i>
+                    </div>
+                    <h5 class="card-title text-muted">Monthly Savings</h5>
+                    <h3 class="mb-0">₹{{ "{:,.0f}".format(total_savings) }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-percentage fa-2x"></i>
+                    </div>
+                    <h5 class="card-title text-muted">Savings Rate</h5>
+                    <h3 class="mb-0">{{ "{:.1f}".format(savings_rate) }}%</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Suggestions -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        AI Recommendations
+                    </h4>
+
+                    <div class="row">
+                        {% for suggestion in suggestions %}
+                        <div class="col-lg-6 col-md-12 mb-4">
+                            <div class="suggestion-card suggestion-{{ suggestion.type }}">
+                                <div class="suggestion-header">
+                                    <i class="{{ suggestion.icon }} me-3"></i>
+                                    <h6 class="mb-0">{{ suggestion.title }}</h6>
+                                </div>
+                                <div class="suggestion-body">
+                                    <p class="mb-2">{{ suggestion.message }}</p>
+                                    <div class="suggestion-recommendation">
+                                        <strong>💡 Recommendation:</strong>
+                                        <p class="mb-0">{{ suggestion.recommendation }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expense Analysis Section -->
+    <div class="row mt-4">
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Expense Analysis
+                    </h5>
+
+                    {% if total_expenses > 0 %}
+                        <!-- Expense Summary Header -->
+                        <div class="expense-summary-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="text-muted mb-0">Monthly Breakdown</h6>
+                                <div class="total-expense">
+                                    <span class="text-muted">Total: </span>
+                                    <span class="fw-bold">₹{{ "{:,.0f}".format(total_expenses) }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="expense-analysis-modern">
+                            {% for category, amount in expense_breakdown.items() %}
+                                {% if amount > 0 %}
+                                {% set percentage = (amount / total_expenses) * 100 %}
+                                <div class="expense-category-card">
+                                    <div class="expense-header">
+                                        <div class="expense-info">
+                                            <div class="expense-icon">
+                                                <i class="fas fa-{% if category == 'Necessities' %}home{% elif category == 'Food' %}utensils{% elif category == 'Entertainment & Leisure' %}gamepad{% else %}wallet{% endif %}"></i>
+                                            </div>
+                                            <div class="expense-details">
+                                                <h6 class="expense-name">
+                                                    {{ category }}
+                                                    {% if percentage > 40 %}
+                                                        <i class="fas fa-arrow-up ms-1" title="High expense category"></i>
+                                                    {% endif %}
+                                                </h6>
+                                                <div class="expense-amount">₹{{ "{:,.0f}".format(amount) }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="expense-percentage">
+                                            <span class="percentage-badge">{{ "%.1f"|format(percentage) }}%</span>
+                                        </div>
+                                    </div>
+                                    <div class="expense-progress-container">
+                                        <div class="progress expense-progress-modern">
+                                            <div class="progress-bar progress-dynamic" data-width="{{ percentage }}"></div>
+                                        </div>
+                                        <div class="progress-label">
+                                            <small class="text-muted">{{ "%.1f"|format(percentage) }}% of total expenses</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="no-expense-data">
+                            <i class="fas fa-chart-pie fa-3x text-muted mb-3"></i>
+                            <p class="text-muted mb-0">No expense data available for analysis.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-target me-2"></i>
+                        Financial Goals
+                    </h5>
+
+                    {% if savings_goals %}
+                        <div class="goals-summary">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <h4 class="mb-1">{{ savings_goals|length }}</h4>
+                                    <small class="text-muted">Total Goals</small>
+                                </div>
+                                <div class="col-4">
+                                    <h4 class="mb-1">{{ completed_goals|length }}</h4>
+                                    <small class="text-muted">Completed</small>
+                                </div>
+                                <div class="col-4">
+                                    <h4 class="mb-1">{{ "%.1f"|format((total_goals_progress/total_goals_target)*100 if total_goals_target > 0 else 0) }}%</h4>
+                                    <small class="text-muted">Progress</small>
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <p class="text-muted mb-3">No savings goals set yet.</p>
+                        <a href="{{ url_for('savings_goals') }}" class="btn">
+                            <i class="fas fa-plus me-2"></i>Create Your First Goal
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Planning Chatbox -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">
+                        <i class="fas fa-comments me-2"></i>
+                        Budget Planning Assistant
+                    </h4>
+
+                    <!-- Chat Container -->
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Welcome Message -->
+                            <div class="message ai-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-text">
+                                        👋 Hello! I'm your Budget Planning Assistant. I can help you with questions about your finances, budgeting strategies, and financial planning. Ask me anything about your budget!
+                                    </div>
+                                    <div class="message-time">Just now</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suggested Questions -->
+                        <div class="suggested-questions" id="suggestedQuestions">
+                            <div class="suggested-title">💡 Try asking:</div>
+                            <div class="suggested-buttons">
+                                <button class="suggested-btn" onclick="askQuestion('How can I improve my savings rate?')">
+                                    How can I improve my savings rate?
+                                </button>
+                                <button class="suggested-btn" onclick="askQuestion('What should my emergency fund target be?')">
+                                    What should my emergency fund target be?
+                                </button>
+                                <button class="suggested-btn" onclick="askQuestion('How can I reduce my expenses?')">
+                                    How can I reduce my expenses?
+                                </button>
+                                <button class="suggested-btn" onclick="askQuestion('Should I invest my surplus savings?')">
+                                    Should I invest my surplus savings?
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input -->
+                        <div class="chat-input-container">
+                            <div class="chat-input-wrapper">
+                                <input type="text" id="chatInput" class="chat-input" placeholder="Ask me about your budget, savings, or financial planning...">
+                                <button id="sendButton" class="chat-send-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a href="{{ url_for('income_expenses') }}" class="btn me-2">
+                <i class="fas fa-edit me-2"></i>Update Budget
+            </a>
+            <a href="{{ url_for('savings_goals') }}" class="btn me-2">
+                <i class="fas fa-piggy-bank me-2"></i>Manage Goals
+            </a>
+            <button class="btn btn-outline-secondary" onclick="window.location.reload()">
+                <i class="fas fa-refresh me-2"></i>Refresh Analysis
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Budget Chatbot JavaScript -->
+<script>
+// Budget Planning Chatbox Functionality
+class BudgetChatbot {
+    constructor() {
+        this.chatMessages = document.getElementById('chatMessages');
+        this.chatInput = document.getElementById('chatInput');
+        this.sendButton = document.getElementById('sendButton');
+        this.suggestedQuestions = document.getElementById('suggestedQuestions');
+
+        this.init();
+    }
+
+    init() {
+        // Send button click
+        this.sendButton.addEventListener('click', () => this.sendMessage());
+
+        // Enter key press
+        this.chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                this.sendMessage();
+            }
+        });
+
+        // Auto-focus input
+        this.chatInput.focus();
+    }
+
+    sendMessage() {
+        const message = this.chatInput.value.trim();
+        if (!message) return;
+
+        // Add user message
+        this.addMessage(message, 'user');
+
+        // Clear input
+        this.chatInput.value = '';
+
+        // Show typing indicator
+        this.showTyping();
+
+        // Generate response after delay
+        setTimeout(() => {
+            this.hideTyping();
+            this.generateResponse(message);
+        }, 1000 + Math.random() * 1500);
+    }
+
+    addMessage(text, sender) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}-message`;
+
+        const avatarDiv = document.createElement('div');
+        avatarDiv.className = 'message-avatar';
+
+        const avatarIcon = document.createElement('i');
+        avatarIcon.className = sender === 'ai' ? 'fas fa-robot' : 'fas fa-user';
+        avatarDiv.appendChild(avatarIcon);
+
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'message-content';
+
+        const textDiv = document.createElement('div');
+        textDiv.className = 'message-text';
+        textDiv.textContent = text;
+
+        const timeDiv = document.createElement('div');
+        timeDiv.className = 'message-time';
+        timeDiv.textContent = 'Just now';
+
+        contentDiv.appendChild(textDiv);
+        contentDiv.appendChild(timeDiv);
+
+        messageDiv.appendChild(avatarDiv);
+        messageDiv.appendChild(contentDiv);
+
+        this.chatMessages.appendChild(messageDiv);
+        this.scrollToBottom();
+    }
+
+    showTyping() {
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message ai-message typing-indicator';
+        typingDiv.id = 'typingIndicator';
+
+        const avatarDiv = document.createElement('div');
+        avatarDiv.className = 'message-avatar';
+
+        const avatarIcon = document.createElement('i');
+        avatarIcon.className = 'fas fa-robot';
+        avatarDiv.appendChild(avatarIcon);
+
+        const typingContent = document.createElement('div');
+        typingContent.className = 'message-content';
+
+        const typingText = document.createElement('div');
+        typingText.className = 'message-text';
+        typingText.textContent = 'AI is thinking...';
+
+        const typingDots = document.createElement('div');
+        typingDots.className = 'typing-dots';
+
+        for (let i = 0; i < 3; i++) {
+            const dot = document.createElement('div');
+            typingDots.appendChild(dot);
+        }
+
+        typingContent.appendChild(typingText);
+        typingContent.appendChild(typingDots);
+
+        typingDiv.appendChild(avatarDiv);
+        typingDiv.appendChild(typingContent);
+
+        this.chatMessages.appendChild(typingDiv);
+        this.scrollToBottom();
+    }
+
+    hideTyping() {
+        const typingIndicator = document.getElementById('typingIndicator');
+        if (typingIndicator) {
+            typingIndicator.remove();
+        }
+    }
+
+    async generateResponse(userMessage) {
+        try {
+            // Send request to AI chat endpoint
+            const response = await fetch('/chat-ai', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: userMessage })
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (data.error) {
+                throw new Error(data.error);
+            }
+
+            this.addMessage(data.response, 'ai');
+
+        } catch (error) {
+            console.error('Error generating AI response:', error);
+            // Fallback to predefined response
+            const fallbackResponse = this.getFallbackResponse(userMessage.toLowerCase());
+            this.addMessage(fallbackResponse, 'ai');
+        }
+
+        // Hide suggested questions after first interaction
+        if (this.suggestedQuestions.style.display !== 'none') {
+            this.suggestedQuestions.style.opacity = '0';
+            setTimeout(() => {
+                this.suggestedQuestions.style.display = 'none';
+            }, 300);
+        }
+    }
+
+    getFallbackResponse(message) {
+        // Simple fallback responses
+        if (message.includes('savings') || message.includes('save')) {
+            return `Based on your current savings rate of {{ savings_rate }}%, you're doing well! Consider the 50/30/20 rule: 50% needs, 30% wants, 20% savings. Your monthly savings of ₹{{ total_savings }} is a great start.`;
+        } else if (message.includes('expense') || message.includes('spending')) {
+            return `Your monthly expenses are ₹{{ total_expenses }}. Review your largest expense categories like Necessities (₹{{ expense_breakdown.Necessities }}) and Food (₹{{ expense_breakdown.Food }}) for optimization opportunities.`;
+        } else if (message.includes('emergency') || message.includes('fund')) {
+            return `For an emergency fund, aim for 6 months of expenses (₹{{ "%.0f"|format(total_income * 6) }}). You're on track with your current savings!`;
+        } else if (message.includes('investment') || message.includes('invest')) {
+            return `With your strong savings rate, consider investing in low-cost index funds or mutual funds for long-term growth.`;
+        } else {
+            return `I'm here to help with your financial questions! Ask me about budgeting, savings, expenses, or investments.`;
+        }
+    }
+
+    scrollToBottom() {
+        this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+    }
+}
+
+// Initialize chatbot when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    const chatbot = new BudgetChatbot();
+
+    // Set dynamic progress bar widths for expense analysis
+    const expenseProgressBars = document.querySelectorAll('.expense-progress-modern .progress-dynamic');
+    expenseProgressBars.forEach(function(bar) {
+        const width = bar.getAttribute('data-width');
+        if (width) {
+            bar.style.width = width + '%';
+        }
+    });
+});
+
+// Global function for suggested questions
+function askQuestion(question) {
+    const chatInput = document.getElementById('chatInput');
+    const sendButton = document.getElementById('sendButton');
+
+    chatInput.value = question;
+    sendButton.click();
+}
+</script>
+{% endblock %}

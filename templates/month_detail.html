@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_new %}Add Data for {% else %}Edit {% endif %}{{ month_name }} - Budget buds{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-{% if is_new %}plus{% else %}edit{% endif %} me-2"></i>
+                    {% if is_new %}Add Data for{% else %}Edit{% endif %} {{ month_name }}
+                </h2>
+                <p class="text-muted mb-0">
+                    {% if is_new %}Enter your financial data for this month{% else %}View and edit financial data for this month{% endif %}
+                </p>
+            </div>
+            <a href="{{ url_for('history') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i>Back to History
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Month Data Form -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-{% if is_new %}plus{% else %}edit{% endif %} me-2"></i>
+                    {% if is_new %}Add{% else %}Edit{% endif %} {{ month_name }} Data
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" id="monthForm">
+                    <!-- Income Section -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h6 class="mb-3">
+                                <i class="fas fa-coins text-success me-2"></i>Monthly Income
+                            </h6>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" class="form-control form-control-lg"
+                                       id="income" name="income" step="0.01" min="0"
+                                       value="{{ "%.2f"|format(budget_entry.income) }}"
+                                       placeholder="Enter your monthly income">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expenses Section -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h6 class="mb-3">
+                                <i class="fas fa-credit-card text-danger me-2"></i>Monthly Expenses
+                            </h6>
+
+                            <!-- Necessities -->
+                            <div class="expense-category mb-4">
+                                <h6 class="category-title">
+                                    <i class="fas fa-home text-primary me-2"></i>Necessities
+                                </h6>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="rent" class="form-label">Rent</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" id="rent" name="rent"
+                                                   step="0.01" min="0" value="{{ "%.2f"|format(expenses['Necessities']['Rent']) }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="emi_loans" class="form-label">EMI/Loans</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" id="emi_loans" name="emi_loans"
+                                                   step="0.01" min="0" value="{{ "%.2f"|format(expenses['Necessities']['EMI/Loans']) }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="utilities" class="form-label">Utilities</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" id="utilities" name="utilities"
+                                                   step="0.01" min="0" value="{{ "%.2f"|format(expenses['Necessities']['Utilities']) }}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Food -->
+                            <div class="expense-category mb-4">
+                                <h6 class="category-title">
+                                    <i class="fas fa-utensils text-warning me-2"></i>Food
+                                </h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="groceries" class="form-label">Groceries</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" id="groceries" name="groceries"
+                                                   step="0.01" min="0" value="{{ "%.2f"|format(expenses['Food']['Groceries']) }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="dining" class="form-label">Dining Out</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" id="dining" name="dining"
+                                                   step="0.01" min="0" value="{{ "%.2f"|format(expenses['Food']['Dining']) }}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Entertainment & Leisure -->
+                            <div class="expense-category mb-4">
+                                <h6 class="category-title">
+                                    <i class="fas fa-gamepad text-info me-2"></i>Entertainment & Leisure
+                                </h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="entertainment" class="form-label">Entertainment</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" id="entertainment" name="entertainment"
+                                                   step="0.01" min="0" value="{{ "%.2f"|format(expenses['Entertainment & Leisure']['Entertainment']) }}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Others -->
+                            <div class="expense-category mb-4">
+                                <h6 class="category-title">
+                                    <i class="fas fa-ellipsis-h text-secondary me-2"></i>Others
+                                </h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="other" class="form-label">Other Expenses</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" id="other" name="other"
+                                                   step="0.01" min="0" value="{{ "%.2f"|format(expenses['Others']['Other']) }}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Section -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="mb-3">Monthly Summary</h6>
+                                    <div class="row text-center">
+                                        <div class="col-md-4">
+                                            <div class="summary-item">
+                                                <i class="fas fa-coins fa-2x text-success mb-2"></i>
+                                                <h5 id="totalIncome">₹0.00</h5>
+                                                <small class="text-muted">Income</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="summary-item">
+                                                <i class="fas fa-credit-card fa-2x text-danger mb-2"></i>
+                                                <h5 id="totalExpenses">₹0.00</h5>
+                                                <small class="text-muted">Expenses</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="summary-item">
+                                                <i class="fas fa-piggy-bank fa-2x text-info mb-2"></i>
+                                                <h5 id="totalSavings">₹0.00</h5>
+                                                <small class="text-muted">Savings</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between">
+                                <a href="{{ url_for('history') }}" class="btn btn-outline-secondary">
+                                    <i class="fas fa-times me-1"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-1"></i>Save Changes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.expense-category {
+    padding: 1.5rem;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--surface-secondary);
+}
+
+.category-title {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-medium);
+}
+
+.input-group-text {
+    background: var(--surface-primary);
+    border-color: var(--border-light);
+    color: var(--text-secondary);
+}
+
+.form-control:focus {
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+.summary-item {
+    padding: 1rem;
+}
+
+@media (max-width: 768px) {
+    .expense-category {
+        padding: 1rem;
+    }
+
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+</style>
+
+<script>
+// Calculate totals dynamically
+function calculateTotals() {
+    const income = parseFloat(document.getElementById('income').value) || 0;
+
+    // Calculate expenses
+    const rent = parseFloat(document.getElementById('rent').value) || 0;
+    const emiLoans = parseFloat(document.getElementById('emi_loans').value) || 0;
+    const utilities = parseFloat(document.getElementById('utilities').value) || 0;
+    const groceries = parseFloat(document.getElementById('groceries').value) || 0;
+    const dining = parseFloat(document.getElementById('dining').value) || 0;
+    const entertainment = parseFloat(document.getElementById('entertainment').value) || 0;
+    const other = parseFloat(document.getElementById('other').value) || 0;
+
+    const totalExpenses = rent + emiLoans + utilities + groceries + dining + entertainment + other;
+    const totalSavings = income - totalExpenses;
+
+    // Update display
+    document.getElementById('totalIncome').textContent = '₹' + income.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    document.getElementById('totalExpenses').textContent = '₹' + totalExpenses.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    document.getElementById('totalSavings').textContent = '₹' + totalSavings.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+    // Color coding for savings
+    const savingsElement = document.getElementById('totalSavings');
+    if (totalSavings > 0) {
+        savingsElement.className = 'text-success';
+    } else if (totalSavings < 0) {
+        savingsElement.className = 'text-danger';
+    } else {
+        savingsElement.className = 'text-muted';
+    }
+}
+
+// Add event listeners to all input fields
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('input[type="number"]');
+    inputs.forEach(input => {
+        input.addEventListener('input', calculateTotals);
+    });
+
+    // Initial calculation
+    calculateTotals();
+});
+</script>
+
+{% endblock %}

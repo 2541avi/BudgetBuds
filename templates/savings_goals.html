@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Savings Goals - Budget buds{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-piggy-bank me-2"></i>Savings Goals
+        </h2>
+    </div>
+</div>
+
+<!-- Add New Savings Goal Form -->
+<div class="row mb-4">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-plus me-2"></i>Add New Savings Goal
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_savings_goal') }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Goal Name</label>
+                        <input type="text" class="form-control" id="name" name="name"
+                               placeholder="e.g., Emergency Fund, Vacation, New Car" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="target_amount" class="form-label">Target Amount (₹)</label>
+                        <input type="number" class="form-control" id="target_amount" name="target_amount"
+                               step="0.01" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="current_amount" class="form-label">Current Amount (₹)</label>
+                        <input type="number" class="form-control" id="current_amount" name="current_amount"
+                               step="0.01" value="0">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="target_date" class="form-label">Target Date (Optional)</label>
+                        <input type="date" class="form-control" id="target_date" name="target_date">
+                        <div class="form-text">When do you want to achieve this goal?</div>
+                    </div>
+
+                    <button type="submit" class="btn w-100">
+                        <i class="fas fa-plus me-2"></i>Add Savings Goal
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Existing Savings Goals -->
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-list me-2"></i>Your Savings Goals
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if goals %}
+                <div class="row">
+                    {% for goal in goals %}
+                    <div class="col-md-12 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-piggy-bank me-2"></i>{{ goal.name }}
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <strong>Target Amount:</strong><br>
+                                        <span>₹{{ "%.2f"|format(goal.target_amount) }}</span>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>Current Amount:</strong><br>
+                                        <span>₹{{ "%.2f"|format(goal.current_amount) }}</span>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>Progress:</strong><br>
+                                        {% set progress = goal.progress_percentage %}
+                                        <span>{{ "%.1f"|format(progress) }}%</span>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>Remaining:</strong><br>
+                                        {% set remaining = goal.target_amount - goal.current_amount %}
+                                        <span>₹{{ "%.2f"|format(remaining) }}</span>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <div class="progress" style="height: 15px;">
+                                            <div class="progress-bar progress-dynamic" data-width="{{ progress }}"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {% if goal.target_date %}
+                                <div class="row mt-2">
+                                    <div class="col-12">
+                                        <small>
+                                            <i class="fas fa-calendar me-1"></i>
+                                            Target Date: {{ goal.target_date.strftime('%B %Y') }}
+                                        </small>
+                                    </div>
+                                </div>
+                                {% endif %}
+
+                                <!-- Progress Update Form -->
+                                <div class="row mt-3">
+                                    <div class="col-md-8">
+                                        <form method="POST" action="{{ url_for('update_savings_goal') }}" class="d-inline">
+                                            <input type="hidden" name="goal_id" value="{{ goal.id }}">
+                                            <div class="input-group input-group-sm">
+                                                <span class="input-group-text">₹</span>
+                                                <input type="number" class="form-control" name="additional_amount"
+                                                       placeholder="Amount to add" step="0.01" min="0.01" required>
+                                                <button class="btn" type="submit">
+                                                    <i class="fas fa-plus"></i> Add
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <form method="POST" action="{{ url_for('delete_savings_goal', goal_id=goal.id) }}" class="d-inline">
+                                            <button class="btn btn-outline-danger btn-sm" type="submit"
+                                                    onclick="return confirm('Are you sure you want to delete this savings goal?')">
+                                                <i class="fas fa-trash me-1"></i>Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                {% if progress >= 100 %}
+                                <div class="row mt-2">
+                                    <div class="col-12">
+                                        <div class="alert py-2">
+                                            <i class="fas fa-check me-1"></i>
+                                            <strong>Goal Achieved!</strong> Congratulations on reaching your target!
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Goals Summary -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h5>Savings Goals Summary</h5>
+                                {% set total_target = goals|sum(attribute='target_amount') %}
+                                {% set total_current = goals|sum(attribute='current_amount') %}
+                                {% set overall_progress = (total_current / total_target * 100) if total_target > 0 else 0 %}
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <h4>₹{{ "%.2f"|format(total_target) }}</h4>
+                                        <small>Total Target Amount</small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h4>₹{{ "%.2f"|format(total_current) }}</h4>
+                                        <small>Total Saved</small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h4>{{ "%.1f"|format(overall_progress) }}%</h4>
+                                        <small>Overall Progress</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% else %}
+                <div class="text-center text-muted">
+                    <i class="fas fa-piggy-bank fa-3x mb-3"></i>
+                    <h5>No savings goals added yet</h5>
+                    <p>Set your first savings goal using the form on the left to start building your financial future.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dynamic Progress Bar Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set dynamic progress bar widths
+    const progressBars = document.querySelectorAll('.progress-dynamic');
+    progressBars.forEach(function(bar) {
+        const width = bar.getAttribute('data-width');
+        if (width) {
+            bar.style.width = width + '%';
+        }
+    });
+});
+</script>
+{% endblock %}
